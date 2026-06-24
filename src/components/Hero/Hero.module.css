@@ -1,0 +1,351 @@
+.heroContainer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-dark);
+}
+
+.stickyWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.videoBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Cinematic Dark Overlays for readability and premium tone */
+.gradientOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Left gradient for text readability, top/bottom vignettes */
+  background: 
+    linear-gradient(90deg, rgba(5, 5, 8, 0.9) 0%, rgba(5, 5, 8, 0.55) 40%, rgba(5, 5, 8, 0) 100%),
+    linear-gradient(0deg, rgba(5, 5, 8, 0.95) 0%, rgba(5, 5, 8, 0) 25%, rgba(5, 5, 8, 0) 75%, rgba(5, 5, 8, 0.8) 100%);
+  z-index: 2;
+}
+
+.contentOverlay {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.textGroup {
+  max-width: 650px;
+  margin-top: -8vh; /* Move all hero text slightly higher to prevent overlap with scroll indicator */
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  margin-bottom: 2.2rem; /* Add more space below PORTFOLIO 2026 */
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  text-shadow: 0 0 10px var(--accent-orange-glow);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 7vw, 6rem); /* Reduce the size of KRISS and PARMAR slightly */
+  line-height: 1.05; /* Corrected line-weight typo and improved line-height */
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.08em; /* Increase spacing between KRISS and PARMAR */
+  margin-bottom: 1.2rem; /* Keep subtitle closer to the name */
+  letter-spacing: -0.015em; /* Improved letter-spacing */
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.nameLine {
+  display: block;
+  overflow: hidden;
+  height: auto;
+}
+
+.nameWord {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.45rem); /* Balanced size relative to name */
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  letter-spacing: 0.03em; /* Improved letter-spacing */
+  opacity: 0;
+  transform: translateY(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem; /* Improved spacing between subtitle elements */
+}
+
+.subLine {
+  display: block;
+  font-weight: 400;
+}
+
+.highlight {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Scroll indicator at the bottom */
+.scrollIndicator {
+  position: absolute;
+  bottom: 5vh;
+  left: 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(20px);
+  cursor: pointer;
+}
+
+.scrollText {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.scrollBar {
+  width: 2px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollDot {
+  width: 100%;
+  height: 15px;
+  background: var(--accent-orange);
+  box-shadow: 0 0 8px var(--accent-orange-glow);
+  position: absolute;
+  top: 0;
+  animation: scrollAnim 2s infinite ease-in-out;
+}
+
+@keyframes scrollAnim {
+  0% {
+    top: -15px;
+  }
+  50% {
+    top: 50px;
+  }
+  100% {
+    top: -15px;
+  }
+}
+
+/* Responsive adjustments - Tablet Layout */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .contentOverlay {
+    padding: 0 7%;
+  }
+  .textGroup {
+    max-width: 520px;
+    margin-top: -6vh;
+  }
+  .name {
+    font-size: clamp(2.8rem, 6.2vw, 4.8rem);
+    row-gap: 0.06em;
+    margin-bottom: 1.2rem;
+  }
+  .tagline {
+    margin-bottom: 1.8rem;
+  }
+  .subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+  }
+}
+
+/* Sound Toggle Button */
+.soundButton {
+  position: absolute;
+  bottom: 5vh;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.4rem;
+  background: rgba(10, 10, 12, 0.5);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.soundButton:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 15px var(--accent-orange-glow);
+}
+
+/* Responsive adjustments - Mobile Layout */
+@media (max-width: 768px) {
+  .stickyWrapper {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Hide all text content on mobile for a clean cinematic experience */
+  .contentOverlay {
+    display: none !important;
+  }
+
+  /* Play Again button centered on mobile when video ends */
+  .playOverlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    bottom: auto;
+    right: auto;
+    margin: 0;
+    width: fit-content;
+    z-index: 5;
+  }
+
+  .playOverlayActive {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .playButton {
+    padding: 1.1rem 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  /* Centered Sound Toggle Button near the bottom */
+  .soundButton {
+    position: absolute;
+    bottom: 12vh;
+    top: auto;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    z-index: 4;
+    transform: none;
+  }
+
+  /* Centered Scroll Indicator at bottom center */
+  .scrollIndicator {
+    position: absolute;
+    bottom: 3vh;
+    top: auto;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 4;
+    transform: none;
+  }
+
+  .scrollText {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+
+  .scrollBar {
+    height: 25px; /* Shorter for mobile */
+  }
+}
+
+/* Central Play/Resume Overlay */
+.playOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.playOverlayActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.2rem;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: saturate(180%) blur(15px);
+  -webkit-backdrop-filter: saturate(180%) blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.playButton:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  box-shadow: 0 10px 30px var(--accent-orange-glow);
+  transform: scale(1.05);
+}
+
+.playButton:active {
+  transform: scale(0.97);
+}
