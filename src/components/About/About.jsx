@@ -1,118 +1,174 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import styles from './About.module.css';
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import {
+  FaDownload,
+  FaUser,
+  FaReact,
+  FaJsSquare,
+  FaCloud,
+  FaClock,
+} from "react-icons/fa";
+
+import styles from "./About.module.css";
+import aboutimg from "/public/images/About.jpeg"
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const sectionNode = sectionRef.current;
-    if (!sectionNode) return;
+    const section = sectionRef.current;
 
-    const elements = sectionNode.querySelectorAll('.animate-fade');
-    const cards = sectionNode.querySelectorAll('.animate-card');
+    if (!section) return;
 
     const ctx = gsap.context(() => {
-      // Fade-in titles & text
-      elements.forEach((el) => {
-        gsap.fromTo(el,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.0,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse'
-            }
-          }
-        );
+      gsap.from(`.${styles.imageWrapper}`, {
+        x: -120,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 75%",
+        },
       });
 
-      // Stagger stats cards
-      gsap.fromTo(cards,
-        { scale: 0.9, y: 30, opacity: 0 },
-        {
-          scale: 1,
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'back.out(1.2)',
-          scrollTrigger: {
-            trigger: cards[0],
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
+      gsap.from(`.${styles.content}`, {
+        x: 120,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 75%",
+        },
+      });
+
+      gsap.from(`.${styles.statCard}`, {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "back.out(1.5)",
+        scrollTrigger: {
+          trigger: `.${styles.cards}`,
+          start: "top 85%",
+        },
+      });
+
+      gsap.to(`.${styles.imageFrame}`, {
+        y: -12,
+        repeat: -1,
+        yoyo: true,
+        duration: 3,
+        ease: "power1.inOut",
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className={styles.section}>
+    <section
+      id="about"
+      ref={sectionRef}
+      className={styles.section}
+    >
       <div className={styles.container}>
-        <div className={styles.leftCol}>
-          <span className={`${styles.sectionTag} animate-fade`}>
-            About Me
+        {/* ================= LEFT ================= */}
+
+        <div className={styles.imageWrapper}>
+          <div className={styles.circle}></div>
+
+          <div className={styles.dots}></div>
+
+          <div className={styles.imageFrame}>
+            <img
+              src={aboutimg}
+              alt="Kriss Parmar"
+              className={styles.image}
+            />
+          </div>
+        </div>
+
+        {/* ================= RIGHT ================= */}
+
+        <div className={styles.content}>
+          <span className={styles.tag}>
+            ABOUT ME
           </span>
 
-          ```
-          <h2 className={`${styles.title} animate-fade`}>
-            Building Modern & <span className="text-orange-glow">Interactive Web Experiences</span>
+          <h2 className={styles.title}>
+            Front-End Developer Creating
+            <br />
+            Modern
+            <span className={styles.orange}>
+              {" "}
+              Web Experiences
+            </span>
           </h2>
 
-          <p className={`${styles.text} animate-fade`}>
-            Hi, I'm <span className={styles.textHighlight}>Kriss Parmar</span>, a
-            passionate Frontend Developer focused on creating responsive,
-            user-friendly, and visually engaging web applications.
+          <div className={styles.line}></div>
+
+          <p className={styles.text}>
+            Hi, I'm
+            <span className={styles.orange}>
+              {" "}
+              Kriss Parmar
+            </span>
+            , a Front-End Developer with
+            <strong> 6+ months </strong>
+            of production experience building
+            scalable React.js applications,
+            responsive user interfaces and
+            interactive web experiences.
           </p>
 
-          <p className={`${styles.text} animate-fade`}>
-            I specialize in React.js, JavaScript, HTML, CSS, and modern frontend
-            development practices. My goal is to build fast, scalable, and
-            accessible digital experiences that deliver real value to users.
+          <p className={styles.text}>
+            I specialize in React.js,
+            JavaScript, HTML, CSS,
+            Bootstrap, REST APIs and
+            modern frontend development.
           </p>
 
-          <p className={`${styles.text} animate-fade`}>
-            I enjoy transforming creative ideas into interactive interfaces,
-            continuously learning new technologies, and improving my skills through
-            real-world projects and hands-on development.
+          <p className={styles.text}>
+            I enjoy creating clean, fast,
+            responsive and user-friendly
+            digital products with beautiful
+            UI and smooth animations.
           </p>
+
+          {/* ================= BUTTONS ================= */}
+
+          <div className={styles.buttonGroup}>
+            <a
+              href="/Kriss_Parmar_CV.pdf"
+              download
+              className={styles.primaryBtn}
+            >
+              <FaDownload />
+
+              <span>Download CV</span>
+            </a>
+
+            <a
+              href="#contact"
+              className={styles.secondaryBtn}
+            >
+              <FaUser />
+
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          {/* ================= CARDS ================= */}
+
+         
         </div>
-
-        <div className={styles.rightCol}>
-          <div className={`${styles.statCard} animate-card`}>
-            <span className={styles.number}>1+</span>
-            <span className={styles.label}>Years Learning & Building</span>
-          </div>
-
-          <div className={`${styles.statCard} animate-card`}>
-            <span className={styles.number}>10+</span>
-            <span className={styles.label}>Projects Completed</span>
-          </div>
-
-          <div className={`${styles.statCard} animate-card`}>
-            <span className={styles.number}>React.js</span>
-            <span className={styles.label}>Primary Technology</span>
-          </div>
-
-          <div className={`${styles.statCard} animate-card`}>
-            <span className={styles.number}>100%</span>
-            <span className={styles.label}>Passion For Development</span>
-          </div>
-        </div>
-
       </div>
     </section>
-
   );
 };
 

@@ -27,7 +27,7 @@ const Navbar = () => {
   // Scroll spy detection
   useEffect(() => {
     const handleScrollSpy = () => {
-      const sectionIds = ['about', 'skills', 'projects', 'services', 'experience', 'achievements', 'contact'];
+      const sectionIds = ['about', 'skills', 'projects', 'services', 'experience', 'education', 'achievements', 'contact'];
 
       // Edge case: User has scrolled to the bottom of the page
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
@@ -130,7 +130,7 @@ const Navbar = () => {
             Projects
           </a>
         </li>
-        <li>
+        {/* <li>
           <a
             href="#services"
             className={`${styles.navLink} ${activeSection === 'services' ? styles.navLinkActive : ''}`}
@@ -138,7 +138,7 @@ const Navbar = () => {
           >
             Services
           </a>
-        </li>
+        </li> */}
         <li>
           <a
             href="#experience"
@@ -146,6 +146,15 @@ const Navbar = () => {
             onClick={(e) => handleLinkClick(e, 'experience')}
           >
             Experience
+          </a>
+        </li>
+        <li>
+          <a
+            href="#education"
+            className={`${styles.navLink} ${activeSection === 'education' ? styles.navLinkActive : ''}`}
+            onClick={(e) => handleLinkClick(e, 'education')}
+          >
+            Education
           </a>
         </li>
         <li> <a href="#achievements" className={`${styles.navLink} ${activeSection === 'achievements' ? styles.navLinkActive : ''}`} onClick={(e) => handleLinkClick(e, 'achievements')} > Achievements </a> </li>

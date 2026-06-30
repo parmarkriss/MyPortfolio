@@ -1,0 +1,309 @@
+.section {
+  padding: 100px 8%;
+  background: var(--bg-dark);
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.sectionTag {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.title {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-top: 0.85rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* Timeline Container */
+.timeline {
+  position: relative;
+  padding-left: 4.5rem;
+  margin-top: 2rem;
+}
+
+/* Timeline Vertical Line */
+.timelineLine {
+  position: absolute;
+  left: 1.5rem;
+  top: 12px;
+  width: 2px;
+  height: calc(100% - 24px);
+  background: linear-gradient(180deg, var(--accent-orange) 0%, rgba(255, 106, 0, 0.15) 100%);
+  box-shadow: 0 0 12px var(--accent-orange-glow);
+  transform-origin: top;
+  z-index: 1;
+}
+
+/* Timeline Item block */
+.timelineItem {
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+/* Node Wrapper for centering */
+.nodeWrapper {
+  position: absolute;
+  left: -4.5rem;
+  top: 6px;
+  display: flex;
+  justify-content: center;
+  width: 3.2rem;
+  z-index: 2;
+}
+
+/* Timeline Node Icon Container */
+.node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 10, 12, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.node svg {
+  transition: transform 0.4s ease;
+}
+
+/* Active Node Styling (For Current Pursuit) */
+.activeNode {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  box-shadow: 0 0 15px var(--accent-orange-glow), inset 0 0 8px rgba(255, 106, 0, 0.2);
+}
+
+/* Hover effects */
+.timelineItem:hover .node {
+  border-color: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 0 20px var(--accent-orange-glow);
+  background: var(--bg-dark);
+}
+
+.timelineItem:hover .node svg {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Education Details Card */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glow);
+  padding: 2.2rem 2.5rem;
+  border-radius: 18px;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card highlight for active status */
+.activeCard {
+  border-color: rgba(255, 106, 0, 0.25);
+  background: linear-gradient(135deg, rgba(28, 28, 36, 0.7) 0%, rgba(18, 18, 24, 0.8) 100%);
+}
+
+.activeCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent-orange) 0%, transparent 100%);
+}
+
+/* Card Hover */
+.timelineItem:hover .card {
+  border-color: rgba(255, 106, 0, 0.3);
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.metaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.degree {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.timelineItem:hover .degree {
+  color: #ffffff;
+}
+
+.institution {
+  font-size: 1rem;
+  color: var(--accent-orange);
+  font-weight: 500;
+}
+
+.badgeWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Year Badge */
+.yearBadge {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0.35rem 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+/* Currently Pursuing Badge */
+.currentBadge {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  padding: 0.35rem 0.9rem;
+  background: var(--accent-orange-dim);
+  border: 1px solid rgba(255, 106, 0, 0.25);
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.4);
+    border-color: rgba(255, 106, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.2);
+    border-color: rgba(255, 106, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.4);
+    border-color: rgba(255, 106, 0, 0.25);
+  }
+}
+
+.details {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 6%;
+  }
+
+  .timeline {
+    padding-left: 3rem;
+  }
+
+  .timelineLine {
+    left: 1rem;
+  }
+
+  .nodeWrapper {
+    left: -3rem;
+    width: 2rem;
+  }
+
+  .node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .node svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .card {
+    padding: 1.6rem 1.8rem;
+  }
+
+  .degree {
+    font-size: 1.15rem;
+  }
+
+  .institution {
+    font-size: 0.9rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .badgeWrapper {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
