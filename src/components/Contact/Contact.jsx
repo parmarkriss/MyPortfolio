@@ -91,8 +91,13 @@ const Contact = () => {
               </div>
               <div className={styles.infoDetails}>
                 <span className={styles.infoLabel}>Email</span>
-                <a href="mailto:kriss.parmar.dev@gmail.com" className={`${styles.infoText} selectable`}>
-                  kriss.parmar.dev@gmail.com
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=parmarkriss1050@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${styles.infoText} selectable`}
+                >
+                  parmarkriss1050@gmail.com
                 </a>
               </div>
             </li>
@@ -102,7 +107,7 @@ const Contact = () => {
               </div>
               <div className={styles.infoDetails}>
                 <span className={styles.infoLabel}>Phone</span>
-                <span className={`${styles.infoText} selectable`}>+1 (555) 382-9012</span>
+                <span className={`${styles.infoText} selectable`}>+91 1481934631</span>
               </div>
             </li>
             <li className={styles.infoItem}>
