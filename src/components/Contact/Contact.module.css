@@ -91,6 +91,8 @@
   font-weight: 600;
   color: #ffffff;
   margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Contact Form */
@@ -186,6 +188,20 @@
   font-weight: 500;
 }
 
+.infoNote {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 @media (max-width: 968px) {
   .container {
     grid-template-columns: 1fr;
@@ -196,5 +212,14 @@
   }
   .section {
     padding: 80px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .rightCol {
+    padding: 1.5rem;
+  }
+  .infoText {
+    font-size: 1rem;
   }
 }

@@ -99,7 +99,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .node svg {
@@ -133,7 +133,7 @@
   border: 1px solid var(--border-glow);
   padding: 2.2rem 2.5rem;
   border-radius: 18px;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
   position: relative;
   overflow: hidden;
 }
@@ -285,16 +285,23 @@
     height: 18px;
   }
 
+  .metaInfo {
+    min-width: 0;
+    width: 100%;
+  }
+
   .card {
     padding: 1.6rem 1.8rem;
   }
 
   .degree {
     font-size: 1.15rem;
+    overflow-wrap: break-word;
   }
 
   .institution {
     font-size: 0.9rem;
+    overflow-wrap: break-word;
   }
 
   .cardHeader {
@@ -305,5 +312,25 @@
   .badgeWrapper {
     width: 100%;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 2.5rem;
+  }
+  .timelineLine {
+    left: 0.85rem;
+  }
+  .nodeWrapper {
+    left: -2.5rem;
+    width: 1.7rem;
+  }
+  .node {
+    width: 32px;
+    height: 32px;
+  }
+  .card {
+    padding: 1.25rem;
   }
 }

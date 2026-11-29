@@ -30,7 +30,9 @@ const Footer = () => {
           <div className={styles.logo}>
             KRISS<span className={styles.logoOrange}>.P</span>
           </div>
-          <p className={styles.desc}> Front-End Developer with 6+ months of production experience building responsive web applications using React.js, JavaScript, and modern web technologies. </p>
+          <p className={styles.desc}>
+            Front-End Developer with hands-on internship experience in building responsive and user-friendly web applications using React.js, JavaScript, and modern web technologies.
+          </p>
         </div>
 
         {/* Navigation Sitemap Column */}
@@ -41,13 +43,22 @@ const Footer = () => {
               <a href="#about" onClick={(e) => handleLinkClick(e, 'about')}>About Me</a>
             </li>
             <li className={styles.linkItem}>
-              <a href="#skills" onClick={(e) => handleLinkClick(e, 'skills')}>Skills & Tech</a>
+              <a href="#skills" onClick={(e) => handleLinkClick(e, 'skills')}>Technical Skills</a>
             </li>
             <li className={styles.linkItem}>
               <a href="#projects" onClick={(e) => handleLinkClick(e, 'projects')}>Projects</a>
             </li>
             <li className={styles.linkItem}>
-              <a href="#services" onClick={(e) => handleLinkClick(e, 'services')}>Services</a>
+              <a href="#experience" onClick={(e) => handleLinkClick(e, 'experience')}>Experience</a>
+            </li>
+            <li className={styles.linkItem}>
+              <a href="#education" onClick={(e) => handleLinkClick(e, 'education')}>Education</a>
+            </li>
+            <li className={styles.linkItem}>
+              <a href="#achievements" onClick={(e) => handleLinkClick(e, 'achievements')}>Achievements</a>
+            </li>
+            <li className={styles.linkItem}>
+              <a href="#contact" onClick={(e) => handleLinkClick(e, 'contact')}>Contact</a>
             </li>
           </ul>
         </div>

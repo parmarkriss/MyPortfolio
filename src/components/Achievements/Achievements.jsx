@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Trophy, Award, Sparkles } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Achievements.module.css';
@@ -17,17 +17,17 @@ const Achievements = () => {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(cards,
-        { y: 50, opacity: 0 },
+        { y: 28, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.0,
-          stagger: 0.15,
+          duration: 0.55,
+          stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: cards[0],
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
+            start: 'top 92%',
+            once: true
           }
         }
       );
@@ -38,16 +38,10 @@ const Achievements = () => {
 
   const achievementsData = [
     {
-      year: '2025',
-      title: '1st Place Department Hackathon',
-      desc: 'Won 1st place for SecurityCheck Analyzer, a web-based security analysis platform built using React.js, JavaScript, HTML, and CSS.',
+      year: '01 December 2025',
+      title: '1st Place – Department Hackathon',
+      desc: 'Secured first place as part of the team behind SecurityCheck Analyzer, a web-based security analysis platform developed during the department hackathon.',
       icon: <Trophy size={30} />
-    },
-    {
-      year: '2025',
-      title: '2nd Place University Hackathon',
-      desc: 'Achieved 2nd place in a university-level hackathon for project presentation, innovation, and technical implementation.',
-      icon: <Award size={30} />
     }
   ];
 

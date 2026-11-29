@@ -1,5 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { Monitor, Cpu, Sparkles } from 'lucide-react';
+import { Monitor, Palette, Cpu, MonitorSmartphone, Layout, Plug } from 'lucide-react';
+import {
+  SiHtml5,
+  SiJavascript,
+  SiReact,
+  SiTailwindcss,
+  SiBootstrap,
+  SiGithub,
+  SiVite,
+  SiReactrouter,
+} from 'react-icons/si';
+import { FaCss3Alt } from 'react-icons/fa';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Skills.module.css';
@@ -8,7 +19,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Skills = () => {
   const sectionRef = useRef(null);
-  const fillsRef = useRef([]);
 
   useEffect(() => {
     const sectionNode = sectionRef.current;
@@ -19,64 +29,57 @@ const Skills = () => {
     const ctx = gsap.context(() => {
       // Category card fade in
       gsap.fromTo(cards,
-        { y: 50, opacity: 0 },
+        { y: 28, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.0,
-          stagger: 0.15,
+          duration: 0.55,
+          stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: cards[0],
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
+            start: 'top 92%',
+            once: true
           }
         }
       );
-
-      // Animate progress bars
-      fillsRef.current.forEach((fill) => {
-        if (!fill) return;
-        const targetPercent = fill.getAttribute('data-percent');
-        gsap.fromTo(fill,
-          { width: '0%' },
-          {
-            width: `${targetPercent}%`,
-            duration: 1.5,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: fill,
-              start: 'top 90%',
-              toggleActions: 'play none none reverse'
-            }
-          }
-        );
-      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const frontendSkills = [
-  { name: 'HTML5', percent: 95 },
-  { name: 'CSS3', percent: 90 },
-  { name: 'JavaScript (ES6+)', percent: 85 },
-  { name: 'React.js', percent: 85 }
-];
-
-const motionSkills = [
-  { name: 'Bootstrap 5', percent: 90 },
-  { name: 'Responsive Design', percent: 92 },
-  { name: 'GSAP Animation', percent: 75 },
-  { name: 'UI Development', percent: 85 }
-];
-
-const toolsSkills = [
-  { name: 'Git & GitHub', percent: 80 },
-  { name: 'REST API Integration', percent: 80 },
-  { name: 'Vite', percent: 85 },
-  { name: 'Firebase / JSON Server', percent: 75 }
-];
+  const skillCategories = [
+    {
+      title: 'Frontend Core',
+      icon: <Monitor className={styles.categoryIcon} size={24} />,
+      skills: [
+        { name: 'HTML5', icon: <SiHtml5 size={18} /> },
+        { name: 'CSS3', icon: <FaCss3Alt size={18} /> },
+        { name: 'JavaScript (ES6+)', icon: <SiJavascript size={18} /> },
+        { name: 'React.js', icon: <SiReact size={18} /> },
+      ],
+    },
+    {
+      title: 'Styling & UI',
+      icon: <Palette className={styles.categoryIcon} size={24} />,
+      skills: [
+        { name: 'Tailwind CSS', icon: <SiTailwindcss size={18} /> },
+        { name: 'Bootstrap', icon: <SiBootstrap size={18} /> },
+        { name: 'Responsive Design', icon: <MonitorSmartphone size={18} /> },
+        { name: 'UI Development', icon: <Layout size={18} /> },
+      ],
+    },
+    {
+      title: 'Tools & Integration',
+      icon: <Cpu className={styles.categoryIcon} size={24} />,
+      skills: [
+        { name: 'Git & GitHub', icon: <SiGithub size={18} /> },
+        { name: 'REST API Integration', icon: <Plug size={18} /> },
+        { name: 'Vite', icon: <SiVite size={18} /> },
+        { name: 'React Router', icon: <SiReactrouter size={18} /> },
+      ],
+    },
+  ];
 
   return (
     <section ref={sectionRef} id="skills" className={styles.section}>
@@ -89,80 +92,22 @@ const toolsSkills = [
         </div>
 
         <div className={styles.grid}>
-          {/* Card 1: Frontend */}
-          <div className={`${styles.categoryCard} animate-card`}>
-            <h3 className={styles.categoryTitle}>
-              <Monitor className={styles.categoryIcon} size={24} />
-              Frontend Core
-            </h3>
-            <div className={styles.skillsList}>
-              {frontendSkills.map((skill, index) => (
-                <div key={index} className={styles.skillItem}>
-                  <div className={styles.skillInfo}>
+          {skillCategories.map((category, catIndex) => (
+            <div key={catIndex} className={`${styles.categoryCard} animate-card`}>
+              <h3 className={styles.categoryTitle}>
+                {category.icon}
+                {category.title}
+              </h3>
+              <div className={styles.skillsList}>
+                {category.skills.map((skill, index) => (
+                  <div key={index} className={styles.skillItem}>
+                    <span className={styles.skillIconWrapper}>{skill.icon}</span>
                     <span className={styles.skillName}>{skill.name}</span>
-                    <span className={styles.skillPercent}>{skill.percent}%</span>
                   </div>
-                  <div className={styles.progressBarTrack}>
-                    <div
-                      ref={(el) => (fillsRef.current[index] = el)}
-                      className={styles.progressBarFill}
-                      data-percent={skill.percent}
-                    />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-
-          {/* Card 2: Design & Motion */}
-          <div className={`${styles.categoryCard} animate-card`}>
-            <h3 className={styles.categoryTitle}>
-              <Sparkles className={styles.categoryIcon} size={24} />
-              Motion & 3D
-            </h3>
-            <div className={styles.skillsList}>
-              {motionSkills.map((skill, index) => (
-                <div key={index} className={styles.skillItem}>
-                  <div className={styles.skillInfo}>
-                    <span className={styles.skillName}>{skill.name}</span>
-                    <span className={styles.skillPercent}>{skill.percent}%</span>
-                  </div>
-                  <div className={styles.progressBarTrack}>
-                    <div
-                      ref={(el) => (fillsRef.current[index + frontendSkills.length] = el)}
-                      className={styles.progressBarFill}
-                      data-percent={skill.percent}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Card 3: Backend & Tools */}
-          <div className={`${styles.categoryCard} animate-card`}>
-            <h3 className={styles.categoryTitle}>
-              <Cpu className={styles.categoryIcon} size={24} />
-              Systems & Dev
-            </h3>
-            <div className={styles.skillsList}>
-              {toolsSkills.map((skill, index) => (
-                <div key={index} className={styles.skillItem}>
-                  <div className={styles.skillInfo}>
-                    <span className={styles.skillName}>{skill.name}</span>
-                    <span className={styles.skillPercent}>{skill.percent}%</span>
-                  </div>
-                  <div className={styles.progressBarTrack}>
-                    <div
-                      ref={(el) => (fillsRef.current[index + frontendSkills.length + motionSkills.length] = el)}
-                      className={styles.progressBarFill}
-                      data-percent={skill.percent}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

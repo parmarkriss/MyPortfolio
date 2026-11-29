@@ -130,3 +130,10 @@ a {
 .selectable {
   user-select: text;
 }
+
+/* Lighter backdrop blur on mobile/tablet GPUs to keep scrolling smooth */
+@media (max-width: 768px) {
+  :root {
+    --glass-blur: saturate(140%) blur(10px);
+  }
+}

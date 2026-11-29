@@ -1,53 +1,69 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import styles from './Contact.module.css';
+import React, { useState, useEffect, useRef } from "react";
+import { Mail, Phone, MapPin } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import emailjs from "@emailjs/browser";
+import styles from "./Contact.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
   const sectionRef = useRef(null);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [statusMessage, setStatusMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  // ================= ANIMATION =================
 
   useEffect(() => {
     const sectionNode = sectionRef.current;
+
     if (!sectionNode) return;
 
-    const leftCol = sectionNode.querySelector(`.${styles.leftCol}`);
-    const rightCol = sectionNode.querySelector(`.${styles.rightCol}`);
+    const leftCol = sectionNode.querySelector(
+      `.${styles.leftCol}`
+    );
+
+    const rightCol = sectionNode.querySelector(
+      `.${styles.rightCol}`
+    );
 
     const ctx = gsap.context(() => {
-      // Fade in left column
-      gsap.fromTo(leftCol,
-        { x: -50, opacity: 0 },
+      gsap.fromTo(
+        leftCol,
+        { x: -28, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
+          duration: 0.6,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: leftCol,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
+            start: "top 90%",
+            once: true,
+          },
         }
       );
 
-      // Fade in right column
-      gsap.fromTo(rightCol,
-        { x: 50, opacity: 0 },
+      gsap.fromTo(
+        rightCol,
+        { x: 28, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
+          duration: 0.6,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: rightCol,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
+            start: "top 90%",
+            once: true,
+          },
         }
       );
     }, sectionRef);
@@ -55,126 +71,283 @@ const Contact = () => {
     return () => ctx.revert();
   }, []);
 
+  // ================= HANDLE CHANGE =================
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setStatusMessage("");
   };
 
-  const handleSubmit = (e) => {
+  // ================= HANDLE SUBMIT =================
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.message) {
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: '', email: '', message: '' });
-      }, 4000);
+
+    if (isLoading) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    // Required field validation
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setStatusMessage("Please fill in all fields.");
+      return;
+    }
+
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(trimmedEmail)) {
+      setStatusMessage("Please enter a valid email address.");
+      return;
+    }
+
+    setIsLoading(true);
+    setStatusMessage("");
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: trimmedName,
+          reply_to: trimmedEmail,
+          message: trimmedMessage,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      setStatusMessage(
+        "Message sent successfully! Thank you for reaching out."
+      );
+
+      // Clear form after successful submission
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatusMessage(
+        "Failed to send message. Please try again later."
+      );
+    } finally {
+      setIsLoading(false);
     }
   };
 
+  // ================= JSX =================
+
   return (
-    <section ref={sectionRef} id="contact" className={styles.section}>
+    <section
+      ref={sectionRef}
+      id="contact"
+      className={styles.section}
+    >
       <div className={styles.container}>
-        {/* Left Column: Info */}
+
+        {/* ================= LEFT COLUMN ================= */}
+
         <div className={styles.leftCol}>
-          <span className={styles.sectionTag}>Connect</span>
+
+          <span className={styles.sectionTag}>
+            Connect
+          </span>
+
           <h2 className={styles.title}>
-            Let's Start a <span className="text-orange-glow">Project</span>
+            Let's{" "}
+            <span className="text-orange-glow">
+              Connect
+            </span>
           </h2>
+
           <p className={styles.desc}>
-            I am open to freelance work, full-time engineering roles, and collaborations. Drop me a line, and let's craft something beautiful together.
+            I'm open to full-time front-end development
+            opportunities and professional collaborations.
+            Feel free to reach out to discuss job opportunities
+            or potential collaborations.
           </p>
 
           <ul className={styles.contactInfoList}>
+
+            {/* EMAIL */}
+
             <li className={styles.infoItem}>
               <div className={styles.iconWrapper}>
                 <Mail size={22} />
               </div>
+
               <div className={styles.infoDetails}>
-                <span className={styles.infoLabel}>Email</span>
+                <span className={styles.infoLabel}>
+                  Email
+                </span>
+
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=parmarkriss1050@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:parmarkriss1050@gmail.com"
                   className={`${styles.infoText} selectable`}
                 >
                   parmarkriss1050@gmail.com
                 </a>
               </div>
             </li>
+
+            {/* PHONE */}
+
             <li className={styles.infoItem}>
               <div className={styles.iconWrapper}>
                 <Phone size={22} />
               </div>
+
               <div className={styles.infoDetails}>
-                <span className={styles.infoLabel}>Phone</span>
-                <span className={`${styles.infoText} selectable`}>+91 1481934631</span>
+                <span className={styles.infoLabel}>
+                  Phone
+                </span>
+
+                <a
+                  href="tel:+919313502694"
+                  className={`${styles.infoText} selectable`}
+                >
+                  +91 9313502694
+                </a>
               </div>
             </li>
+
+            {/* LOCATION */}
+
             <li className={styles.infoItem}>
               <div className={styles.iconWrapper}>
                 <MapPin size={22} />
               </div>
+
               <div className={styles.infoDetails}>
-                <span className={styles.infoLabel}>Location</span>
-                <span className={styles.infoText}>San Francisco, CA</span>
+                <span className={styles.infoLabel}>
+                  Location
+                </span>
+
+                <span className={styles.infoText}>
+                  Surat, Gujarat, India
+                </span>
               </div>
             </li>
+
           </ul>
         </div>
 
-        {/* Right Column: Form */}
+        {/* ================= RIGHT COLUMN ================= */}
+
         <div className={styles.rightCol}>
-          <form className={styles.form} onSubmit={handleSubmit}>
+
+          <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+          >
+
+            {/* FULL NAME */}
+
             <div className={styles.inputGroup}>
-              <label htmlFor="name" className={styles.label}>Full Name</label>
+              <label
+                htmlFor="name"
+                className={styles.label}
+              >
+                Full Name
+              </label>
+
               <input
                 id="name"
                 name="name"
                 type="text"
                 className={styles.input}
-                placeholder="Kriss Parmar"
+                placeholder="Enter your name"
                 value={formData.name}
                 onChange={handleChange}
+                autoComplete="name"
+                disabled={isLoading}
                 required
               />
             </div>
+
+            {/* EMAIL ADDRESS */}
+
             <div className={styles.inputGroup}>
-              <label htmlFor="email" className={styles.label}>Email Address</label>
+              <label
+                htmlFor="email"
+                className={styles.label}
+              >
+                Email Address
+              </label>
+
               <input
                 id="email"
                 name="email"
                 type="email"
                 className={styles.input}
-                placeholder="kriss@example.com"
+                placeholder="Enter your email"
                 value={formData.email}
                 onChange={handleChange}
+                autoComplete="email"
+                disabled={isLoading}
                 required
               />
             </div>
+
+            {/* MESSAGE */}
+
             <div className={styles.inputGroup}>
-              <label htmlFor="message" className={styles.label}>Your Message</label>
+              <label
+                htmlFor="message"
+                className={styles.label}
+              >
+                Your Message
+              </label>
+
               <textarea
                 id="message"
                 name="message"
                 className={styles.textarea}
-                placeholder="Tell me about your project..."
+                placeholder="Write your message here..."
                 value={formData.message}
                 onChange={handleChange}
+                disabled={isLoading}
                 required
               />
             </div>
 
-            <button type="submit" className={styles.submitBtn}>
-              Send Message
+            {/* SUBMIT BUTTON */}
+
+            <button
+              type="submit"
+              className={styles.submitBtn}
+              disabled={isLoading}
+            >
+              {isLoading ? "Sending..." : "Send Message"}
             </button>
 
-            {submitted && (
-              <p className={styles.successMessage}>
-                ✓ Message sent successfully! I'll get back to you shortly.
+            {/* STATUS MESSAGE */}
+
+            {statusMessage && (
+              <p
+                className={styles.infoNote}
+                role="status"
+                aria-live="polite"
+              >
+                {statusMessage}
               </p>
             )}
+
           </form>
         </div>
+
       </div>
     </section>
   );

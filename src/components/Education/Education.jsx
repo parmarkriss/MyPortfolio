@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { GraduationCap, BookOpen, Award, School } from 'lucide-react';
+import { GraduationCap, BookOpen } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Education.module.css';
@@ -27,9 +27,9 @@ const Education = () => {
             ease: 'none',
             scrollTrigger: {
               trigger: sectionNode.querySelector(`.${styles.timeline}`),
-              start: 'top 75%',
-              end: 'bottom 65%',
-              scrub: 1,
+              start: 'top 85%',
+              end: 'bottom 75%',
+              scrub: 0.25,
             },
           }
         );
@@ -43,17 +43,17 @@ const Education = () => {
         // Node animation (scales and rotates in)
         gsap.fromTo(
           node,
-          { scale: 0, opacity: 0, rotation: -45 },
+          { scale: 0, opacity: 0, rotation: -30 },
           {
             scale: 1,
             opacity: 1,
             rotation: 0,
-            duration: 0.8,
-            ease: 'back.out(1.7)',
+            duration: 0.4,
+            ease: 'back.out(1.4)',
             scrollTrigger: {
               trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse',
+              start: 'top 90%',
+              once: true,
             },
           }
         );
@@ -61,16 +61,16 @@ const Education = () => {
         // Card animation (slides and fades in)
         gsap.fromTo(
           card,
-          { x: 50, opacity: 0 },
+          { x: 24, opacity: 0 },
           {
             x: 0,
             opacity: 1,
-            duration: 0.9,
+            duration: 0.55,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse',
+              start: 'top 90%',
+              once: true,
             },
           }
         );
@@ -83,11 +83,11 @@ const Education = () => {
   const educationData = [
     {
       year: '2025 – Present',
-      degree: 'M.Sc. IT (Web & Mobile Development)',
+      degree: 'Master of Science in Information Technology (M.Sc. IT)',
       institution: 'Vidhyadeep University',
       isCurrent: true,
       icon: <GraduationCap size={22} />,
-      details: 'Specializing in advanced web architectures, mobile app design, state-of-the-art UI/UX, and cloud services integrations.',
+      details: 'Specialization: Web & Mobile Development',
     },
     {
       year: '2022 – 2025',
@@ -95,23 +95,7 @@ const Education = () => {
       institution: 'Swarrnim Startup & Innovation University',
       isCurrent: false,
       icon: <BookOpen size={22} />,
-      details: 'Built core foundations in software engineering, database management systems, data structures, and front-end development.',
-    },
-    {
-      year: '2020 – 2021',
-      degree: 'Higher Secondary Certificate (H.S.C - Commerce)',
-      institution: 'Ashadeep 4',
-      isCurrent: false,
-      icon: <Award size={22} />,
-      details: 'Completed higher secondary education focusing on commerce, mathematics, and introductory computer applications.',
-    },
-    {
-      year: '2018 – 2019',
-      degree: 'Secondary School Certificate (S.S.C)',
-      institution: 'K & M P Sarvajanik School',
-      isCurrent: false,
-      icon: <School size={22} />,
-      details: 'Acquired fundamental knowledge across general sciences, mathematics, and primary programming principles.',
+      details: '',
     },
   ];
 
@@ -150,7 +134,7 @@ const Education = () => {
                     <span className={styles.yearBadge}>{edu.year}</span>
                   </div>
                 </div>
-                <p className={styles.details}>{edu.details}</p>
+                {edu.details && <p className={styles.details}>{edu.details}</p>}
               </div>
             </div>
           ))}

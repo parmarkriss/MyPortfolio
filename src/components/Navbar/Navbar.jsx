@@ -10,28 +10,17 @@ const Navbar = () => {
   const navRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Reveal navbar after scrolling down 120px
+    const sectionIds = ['about', 'skills', 'projects', 'experience', 'education', 'achievements', 'contact'];
+    let rafId = null;
+
+    const updateOnScroll = () => {
+      rafId = null;
       const currentScrollY = window.scrollY;
-      if (currentScrollY > 120) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
+      const nextVisible = currentScrollY > 120;
+      setIsVisible((prev) => (prev === nextVisible ? prev : nextVisible));
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Scroll spy detection
-  useEffect(() => {
-    const handleScrollSpy = () => {
-      const sectionIds = ['about', 'skills', 'projects', 'services', 'experience', 'education', 'achievements', 'contact'];
-
-      // Edge case: User has scrolled to the bottom of the page
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
-        setActiveSection('contact');
+      if (window.innerHeight + currentScrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveSection((prev) => (prev === 'contact' ? prev : 'contact'));
         return;
       }
 
@@ -39,44 +28,66 @@ const Navbar = () => {
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
-          // Compensate for fixed navbar height of 80px + scroll buffer
           const offsetTop = el.offsetTop - 120;
-          if (window.scrollY >= offsetTop) {
+          if (currentScrollY >= offsetTop) {
             currentSection = id;
           }
         }
       }
-      setActiveSection(currentSection);
+      setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
     };
 
-    window.addEventListener('scroll', handleScrollSpy);
-    // Initial call to set active section on mount
-    handleScrollSpy();
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
 
-    return () => window.removeEventListener('scroll', handleScrollSpy);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    updateOnScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   useEffect(() => {
     if (navRef.current) {
       if (isVisible) {
+        navRef.current.style.pointerEvents = 'auto';
         gsap.to(navRef.current, {
           y: 0,
           opacity: 1,
-          duration: 0.5,
+          duration: 0.35,
           ease: 'power3.out',
           overwrite: 'auto'
         });
       } else {
+        setIsOpen(false);
+        navRef.current.style.pointerEvents = 'none';
         gsap.to(navRef.current, {
           y: -100,
           opacity: 0,
-          duration: 0.4,
+          duration: 0.25,
           ease: 'power3.in',
           overwrite: 'auto'
         });
       }
     }
   }, [isVisible]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 1024) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -167,14 +178,19 @@ const Navbar = () => {
             Contact
           </a>
         </li>
-        <li style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+        <li className={styles.ctaItem}>
           <button className={styles.ctaButton} onClick={(e) => handleLinkClick(e, 'contact')}>
             Get In Touch
           </button>
         </li>
       </ul>
 
-      <button className={styles.hamburger} onClick={toggleMenu} aria-label="Toggle Navigation Menu">
+      <button
+        className={styles.hamburger}
+        onClick={toggleMenu}
+        aria-label="Toggle Navigation Menu"
+        aria-expanded={isOpen}
+      >
         {isOpen ? <X size={28} /> : <Menu size={28} />}
       </button>
     </nav>

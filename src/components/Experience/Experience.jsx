@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { MapPin } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Experience.module.css';
@@ -21,16 +22,16 @@ const Experience = () => {
 
         // Card animation
         gsap.fromTo(card,
-          { x: 30, opacity: 0 },
+          { x: 20, opacity: 0 },
           {
             x: 0,
             opacity: 1,
-            duration: 1.0,
+            duration: 0.55,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse'
+              start: 'top 90%',
+              once: true
             }
           }
         );
@@ -41,12 +42,12 @@ const Experience = () => {
           {
             scale: 1,
             opacity: 1,
-            duration: 0.6,
-            ease: 'back.out(1.5)',
+            duration: 0.4,
+            ease: 'back.out(1.4)',
             scrollTrigger: {
               trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse'
+              start: 'top 90%',
+              once: true
             }
           }
         );
@@ -58,17 +59,18 @@ const Experience = () => {
 
   const experiences = [
     {
-      role: 'Front-End Developer',
+      role: 'Front-End Developer Intern',
       company: 'Swiftrut Technologies Pvt. Ltd.',
-      date: 'Jul 2024 – Jan 2025',
-      desc: 'Worked on production-grade healthcare and SaaS applications using React.js, Tailwind CSS, REST APIs, and OAuth authentication systems.',
+      date: 'July 2024 – December 2024',
+      location: 'Surat, Gujarat',
+      desc: 'Contributed to real-world healthcare and SaaS applications during my internship, focusing on responsive UI development and REST API integration.',
       bullets: [
-        'Developed 6+ responsive UI screens across appointment booking, payment tracking, and video consultation modules.',
-        'Built role-based dashboards for doctors and administrators, improving workflow management and usability.',
-        'Integrated REST APIs for real-time appointment and payment status updates.',
-        'Engineered the frontend of Wisume, an AI-powered Resume Builder using React.js and Tailwind CSS.',
-        'Implemented Google and LinkedIn OAuth authentication for secure user access and session persistence.',
-        'Collaborated with frontend and backend teams in an Agile development environment.'
+        'Developed responsive and reusable UI components using React.js.',
+        'Worked on doctor and admin interfaces for the Patient Management System.',
+        'Contributed to frontend development of WiSume, an AI Resume Builder and ATS Checker.',
+        'Integrated REST APIs for fetching, displaying, updating, and deleting data.',
+        'Built user-friendly interfaces using HTML5, CSS3, JavaScript, Tailwind CSS, and Bootstrap.',
+        'Collaborated with frontend and backend developers to implement application features.'
       ]
     }
   ];
@@ -93,9 +95,17 @@ const Experience = () => {
                   <h3 className={styles.role}>
                     {exp.role} <span className={styles.company}>@ {exp.company}</span>
                   </h3>
-                  <span className={styles.dateBadge}>{exp.date}</span>
+                  <div className={styles.metaBadges}>
+                    <span className={styles.dateBadge}>{exp.date}</span>
+                    {exp.location && (
+                      <span className={styles.locationBadge}>
+                        <MapPin size={13} />
+                        {exp.location}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <p className={exp.desc}>{exp.desc}</p>
+                <p className={styles.desc}>{exp.desc}</p>
                 <ul className={styles.workList}>
                   {exp.bullets.map((bullet, idx) => (
                     <li key={idx} className={styles.workListItem}>

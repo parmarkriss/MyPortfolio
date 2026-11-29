@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Volume2, VolumeX, Play, RotateCcw } from 'lucide-react';
+import heroVideo from '../../../Video/Portfolio_introduction.mp4';
 import styles from './Hero.module.css';
 
 // Register ScrollTrigger
@@ -61,8 +62,9 @@ const Hero = () => {
     };
 
     const handleGesture = () => {
-      console.log("First user gesture detected - playing video unmuted");
-      attemptPlayUnmuted();
+      if (window.scrollY <= 15) {
+        attemptPlayUnmuted();
+      }
     };
 
     const addGestureListeners = () => {
@@ -100,7 +102,7 @@ const Hero = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -108,73 +110,72 @@ const Hero = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        defaults: { ease: 'power4.out' }
+        defaults: { ease: 'power3.out' }
       });
 
       // Initially prepare states
-      gsap.set(taglineRef.current, { y: 30, opacity: 0 });
-      gsap.set([nameLine1Ref.current, nameLine2Ref.current], { y: '110%', opacity: 0 });
-      gsap.set(subtitleRef.current, { y: 30, opacity: 0 });
-      gsap.set([scrollIndicatorRef.current, soundBtnRef.current], { y: 20, opacity: 0 });
+      gsap.set(taglineRef.current, { y: 20, opacity: 0 });
+      gsap.set([nameLine1Ref.current, nameLine2Ref.current], { y: '105%', opacity: 0 });
+      gsap.set(subtitleRef.current, { y: 20, opacity: 0 });
+      gsap.set([scrollIndicatorRef.current, soundBtnRef.current], { y: 15, opacity: 0 });
 
       // Run reveal sequence
       tl.to(taglineRef.current, {
         y: 0,
         opacity: 1,
-        duration: 1.2,
-        delay: 0.4
+        duration: 0.6,
+        delay: 0.1
       })
       .to([nameLine1Ref.current, nameLine2Ref.current], {
         y: '0%',
         opacity: 1,
-        duration: 1.4,
-        stagger: 0.15
-      }, '-=0.9')
+        duration: 0.75,
+        stagger: 0.08
+      }, '-=0.45')
       .to(subtitleRef.current, {
         y: 0,
         opacity: 1,
-        duration: 1.2
-      }, '-=0.9')
+        duration: 0.65
+      }, '-=0.5')
       .to([scrollIndicatorRef.current, soundBtnRef.current], {
         y: 0,
         opacity: 1,
-        duration: 1.0,
-        stagger: 0.1
-      }, '-=0.8');
-    });
+        duration: 0.55,
+        stagger: 0.06
+      }, '-=0.45');
 
-    // 4. --- SCROLLTRIGGER ANIMATION ---
-    // Scrub overlay content out of view and dim background as we scroll down over the 100vh height
-    const scrollTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top top',
-        end: 'bottom top', // Scrub precisely over the 100vh height
-        scrub: true,
-      }
-    });
+      // 4. --- SCROLLTRIGGER ANIMATION ---
+      // Scrub overlay content out of view and dim background using GPU-composited transforms & opacity
+      const scrollTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top', // Scrub precisely over the 100vh height
+          scrub: true,
+        }
+      });
 
-    scrollTl
-      .to([scrollIndicatorRef.current, soundBtnRef.current], {
-        opacity: 0,
-        y: -30,
-        duration: 0.2
-      })
-      .to(textGroupRef.current, {
-        opacity: 0,
-        y: -100,
-        scale: 0.95,
-        duration: 0.8
-      }, 0)
-      .to(videoRef.current, {
-        filter: 'brightness(0.35) blur(4px)',
-        scale: 1.05,
-        duration: 1.0
-      }, 0);
+      scrollTl
+        .to([scrollIndicatorRef.current, soundBtnRef.current], {
+          opacity: 0,
+          y: -30,
+          duration: 0.2
+        })
+        .to(textGroupRef.current, {
+          opacity: 0,
+          y: -80,
+          scale: 0.96,
+          duration: 0.8
+        }, 0)
+        .to(videoRef.current, {
+          opacity: 0.35,
+          scale: 1.04,
+          duration: 1.0
+        }, 0);
+    }, containerRef);
 
     return () => {
       ctx.revert();
-      ScrollTrigger.getAll().forEach(t => t.kill());
     };
   }, []);
 
@@ -225,7 +226,7 @@ const Hero = () => {
         <video
           ref={videoRef}
           className={styles.videoBackground}
-          src="Video/Portfolio_introduction.mp4"
+          src={heroVideo}
           autoPlay
           muted={isMuted}
           playsInline
@@ -255,10 +256,10 @@ const Hero = () => {
             </h1>
             <div ref={subtitleRef} className={styles.subtitle}>
               <span className={styles.subLine}>
-                Front End Developer
+                Front-End Developer
               </span>
               <span className={`${styles.subLine} ${styles.highlight}`}>
-                Web Designer
+                React.js Developer
               </span>
             </div>
           </div>

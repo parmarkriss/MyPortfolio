@@ -49,6 +49,7 @@
   position: relative;
   padding: 0.25rem 0;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .navLink:hover {
@@ -92,6 +93,12 @@
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.ctaItem {
+  display: flex;
+  align-items: center;
 }
 
 .ctaButton:hover {
@@ -112,21 +119,31 @@
   z-index: 101;
 }
 
-/* Mobile Navigation */
-@media (max-width: 768px) {
+/* Compact desktop spacing for smaller laptops */
+@media (max-width: 1200px) {
+  .navLinks {
+    gap: 1.35rem;
+  }
+}
+
+/* Tablet & Mobile Navigation */
+@media (max-width: 1024px) {
   .navLinks {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 75%;
+    width: min(75%, 340px);
     height: 100vh;
+    height: 100dvh;
     background: rgba(10, 10, 12, 0.95);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
+    gap: 2rem;
+    padding: 5rem 1.5rem 2rem;
+    overflow-y: auto;
     transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
     border-left: 1px solid rgba(255, 255, 255, 0.05);
   }
@@ -139,8 +156,20 @@
     display: block;
   }
 
+  .ctaItem {
+    width: 100%;
+    justify-content: center;
+  }
+
   .ctaButton {
     width: 80%;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navLinks {
+    width: 82%;
+    gap: 1.5rem;
   }
 }

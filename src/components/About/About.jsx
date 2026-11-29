@@ -5,18 +5,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FaDownload,
   FaUser,
-  FaReact,
-  FaJsSquare,
-  FaCloud,
-  FaClock,
 } from "react-icons/fa";
 
 import styles from "./About.module.css";
-import aboutimg from "/public/images/About.jpeg"
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const sectionRef = useRef(null);
+  const resumeUrl = `${import.meta.env.BASE_URL}resume/Kriss_Parmar_Resume.pdf`;
+
+  const handleResumeDownload = () => {
+    window.open(resumeUrl, "_blank", "noopener,noreferrer");
+
+    const link = document.createElement("a");
+    link.href = resumeUrl;
+    link.download = "Kriss_Parmar_Resume.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -25,41 +33,31 @@ const About = () => {
 
     const ctx = gsap.context(() => {
       gsap.from(`.${styles.imageWrapper}`, {
-        x: -120,
+        x: -45,
         opacity: 0,
-        duration: 1.3,
-        ease: "power4.out",
+        duration: 0.65,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: section,
-          start: "top 75%",
+          start: "top 90%",
+          once: true,
         },
       });
 
       gsap.from(`.${styles.content}`, {
-        x: 120,
+        x: 45,
         opacity: 0,
-        duration: 1.2,
-        ease: "power4.out",
+        duration: 0.65,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: section,
-          start: "top 75%",
-        },
-      });
-
-      gsap.from(`.${styles.statCard}`, {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "back.out(1.5)",
-        scrollTrigger: {
-          trigger: `.${styles.cards}`,
-          start: "top 85%",
+          start: "top 90%",
+          once: true,
         },
       });
 
       gsap.to(`.${styles.imageFrame}`, {
-        y: -12,
+        y: -10,
         repeat: -1,
         yoyo: true,
         duration: 3,
@@ -86,7 +84,7 @@ const About = () => {
 
           <div className={styles.imageFrame}>
             <img
-              src={aboutimg}
+              src="/Images/About.jpeg"
               alt="Kriss Parmar"
               className={styles.image}
             />
@@ -101,56 +99,51 @@ const About = () => {
           </span>
 
           <h2 className={styles.title}>
-            Front-End Developer Creating
-            <br />
-            Modern
+            Learning, Building &
             <span className={styles.orange}>
               {" "}
-              Web Experiences
+              Growing as a Developer
             </span>
           </h2>
 
           <div className={styles.line}></div>
 
           <p className={styles.text}>
-            Hi, I'm
-            <span className={styles.orange}>
-              {" "}
-              Kriss Parmar
-            </span>
-            , a Front-End Developer with
-            <strong> 6+ months </strong>
-            of production experience building
-            scalable React.js applications,
-            responsive user interfaces and
-            interactive web experiences.
+            Hi, I'm{" "}
+            <span className={styles.orange}>Kriss Parmar</span>, a Front-End
+            Developer currently pursuing an M.Sc. IT in Web &amp; Mobile
+            Development. I work with React.js, JavaScript, HTML5, CSS3, Tailwind
+            CSS, and Bootstrap, focusing on responsive and user-friendly web
+            interfaces.
           </p>
 
           <p className={styles.text}>
-            I specialize in React.js,
-            JavaScript, HTML, CSS,
-            Bootstrap, REST APIs and
-            modern frontend development.
+            Previously, I completed my BCA and gained hands-on internship
+            experience at Swiftrut Technologies Pvt. Ltd., where I contributed
+            to real-world healthcare and SaaS applications through UI
+            development and REST API integration.
           </p>
 
           <p className={styles.text}>
-            I enjoy creating clean, fast,
-            responsive and user-friendly
-            digital products with beautiful
-            UI and smooth animations.
+            My goal is to strengthen my front-end development skills, explore
+            modern web technologies, and gradually grow into a versatile
+            full-stack developer capable of building meaningful, user-centric
+            digital solutions.
           </p>
 
           {/* ================= BUTTONS ================= */}
 
           <div className={styles.buttonGroup}>
             <a
-              href="/Kriss_Parmar_CV.pdf"
-              download
+              href={resumeUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                handleResumeDownload();
+              }}
               className={styles.primaryBtn}
             >
               <FaDownload />
-
-              <span>Download CV</span>
+              <span>Download Resume</span>
             </a>
 
             <a
@@ -165,7 +158,7 @@ const About = () => {
 
           {/* ================= CARDS ================= */}
 
-         
+
         </div>
       </div>
     </section>

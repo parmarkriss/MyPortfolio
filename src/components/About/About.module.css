@@ -39,7 +39,7 @@
   border: 2px solid rgba(255,106,0,.5);
   overflow: hidden;
   backdrop-filter: blur(20px);
-  transition: .45s;
+  transition: border-color .35s ease, box-shadow .35s ease;
 }
 
 /* .imageFrame:hover{
@@ -118,7 +118,7 @@
 
     /* font-size:clamp(2.4rem,5vw,4rem); */
     font-size: 45px;
-    line-height:1;
+    line-height: 1.15;
 
     color:#fff;
 
@@ -347,37 +347,7 @@
 
 }
 
-/* ===========================================
-   FLOATING ANIMATION
-=========================================== */
-
-.imageFrame{
-
-    animation: floatImage 6s ease-in-out infinite;
-
-}
-
-@keyframes floatImage{
-
-    0%{
-
-        transform:translateY(0px);
-
-    }
-
-    50%{
-
-        transform:translateY(-12px);
-
-    }
-
-    100%{
-
-        transform:translateY(0px);
-
-    }
-
-}
+/* Floating animation handled by GSAP in About.jsx */
 
 /* ===========================================
    SCROLL SMOOTH

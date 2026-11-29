@@ -45,7 +45,7 @@
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-glow);
   border-radius: 20px;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .categoryCard:hover {
@@ -70,45 +70,44 @@
 .skillsList {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .skillItem {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  transition: all 0.3s ease;
 }
 
-.skillInfo {
+.skillItem:hover {
+  border-color: rgba(255, 106, 0, 0.3);
+  background: rgba(255, 106, 0, 0.06);
+  transform: translateX(4px);
+}
+
+.skillIconWrapper {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 106, 0, 0.1);
+  border: 1px solid rgba(255, 106, 0, 0.22);
+  color: var(--accent-orange);
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .skillName {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
-}
-
-.skillPercent {
-  color: var(--text-muted);
-}
-
-.progressBarTrack {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.progressBarFill {
-  height: 100%;
-  width: 0%; /* Will animate on scroll */
-  background: linear-gradient(90deg, var(--accent-orange) 0%, #ff8c3a 100%);
-  border-radius: 10px;
-  box-shadow: 0 0 10px var(--accent-orange-glow);
 }
 
 @media (max-width: 1024px) {
@@ -123,5 +122,18 @@
   }
   .section {
     padding: 80px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .categoryCard {
+    padding: 1.8rem 1.35rem;
+  }
+  .categoryTitle {
+    font-size: 1.25rem;
+    margin-bottom: 1.4rem;
+  }
+  .skillItem {
+    padding: 0.7rem 0.85rem;
   }
 }

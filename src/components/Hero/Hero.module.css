@@ -2,6 +2,7 @@
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   background-color: var(--bg-dark);
 }
 
@@ -264,6 +265,7 @@
 @media (max-width: 768px) {
   .stickyWrapper {
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
   }
 
@@ -291,14 +293,16 @@
   }
 
   .playButton {
-    padding: 1.1rem 2.2rem;
-    font-size: 0.95rem;
+    padding: 1rem 1.8rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
   }
 
   /* Centered Sound Toggle Button near the bottom */
   .soundButton {
     position: absolute;
-    bottom: 12vh;
+    bottom: 14vh;
     top: auto;
     left: 0;
     right: 0;
