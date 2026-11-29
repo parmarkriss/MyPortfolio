@@ -17,76 +17,208 @@ const Hero = () => {
   const subtitleRef = useRef(null);
   const scrollIndicatorRef = useRef(null);
   const soundBtnRef = useRef(null);
+  const playBtnRef = useRef(null);
   const videoRef = useRef(null);
 
-  const [isMuted, setIsMuted] = useState(false); // Try playing with audio enabled on load
+  const [isMuted, setIsMuted] = useState(false); // Enable audio by default where browser policy permits
   const [isPlaying, setIsPlaying] = useState(true);
   const [hasEnded, setHasEnded] = useState(false);
+  const userInteractedRef = useRef(false);
 
   // Declarative synchronization of video DOM muted state
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.muted = isMuted;
+      videoRef.current.defaultMuted = isMuted;
     }
   }, [isMuted]);
 
-  // 1. --- DYNAMIC AUTOPLAY POLICY HANDLING ---
+  // 1. --- AUTOPLAY & AUDIO POLICY HANDLING ---
   useEffect(() => {
-    if (!videoRef.current) return;
+    const video = videoRef.current;
+    if (!video) return;
 
-    // Ensure the video is initialized with audio enabled and not muted
-    videoRef.current.muted = false;
-    setIsMuted(false);
+    let isMounted = true;
+    let isBlockedByPolicy = false;
+    let hasFallenBackToMuted = false;
+    let retryCount = 0;
+    let retryTimer = null;
+    let listenersAttached = false;
 
-    const attemptPlayUnmuted = () => {
-      if (!videoRef.current) return;
-      videoRef.current.muted = false;
-      const playPromise = videoRef.current.play();
+    video.playsInline = true;
+    video.volume = 1;
 
+    const removeGestureListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener('pointerdown', handleFirstInteraction, { capture: true });
+      window.removeEventListener('click', handleFirstInteraction, { capture: true });
+      window.removeEventListener('touchend', handleFirstInteraction, { capture: true });
+      window.removeEventListener('keydown', handleFirstInteraction, { capture: true });
+    };
+
+    const handleFirstInteraction = (event) => {
+      if (!isMounted || userInteractedRef.current) {
+        removeGestureListeners();
+        return;
+      }
+
+      if (event && event.isTrusted === false) {
+        return;
+      }
+
+      // Ignore touch pointerdown (which fires on scroll start); mobile taps are handled by touchend/click
+      if (event?.type === 'pointerdown' && event.pointerType !== 'mouse') {
+        return;
+      }
+
+      const target = event?.target;
+      if (target instanceof Node) {
+        if (soundBtnRef.current?.contains(target) || playBtnRef.current?.contains(target)) {
+          // Let dedicated controls handle their own click without double-toggling
+          removeGestureListeners();
+          return;
+        }
+        if (scrollIndicatorRef.current?.contains(target)) {
+          return;
+        }
+      }
+
+      if (video.ended || window.scrollY > 15) {
+        return;
+      }
+
+      const wasPlaying = !video.paused;
+      userInteractedRef.current = true;
+      video.volume = 1;
+      video.muted = false;
+      video.defaultMuted = false;
+
+      const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            // Autoplay unmuted succeeded!
+            if (!isMounted) return;
             setIsMuted(false);
             setIsPlaying(true);
-            console.log("Autoplay unmuted succeeded");
             removeGestureListeners();
           })
           .catch((err) => {
-            console.warn("Unmuted autoplay blocked by browser policy. Waiting for user interaction to play unmuted.", err);
-            // Do NOT fall back to muted autoplay to avoid starting the video in a muted state
-            setIsMuted(false);
-            setIsPlaying(false);
+            if (!isMounted) return;
+            if (err?.name === 'NotAllowedError') {
+              // Interaction did not grant unmuted playback; preserve muted playback without pausing
+              userInteractedRef.current = false;
+              video.muted = true;
+              video.defaultMuted = true;
+              setIsMuted(true);
+              if (wasPlaying && video.paused) {
+                video.play().catch(() => {});
+              }
+            }
           });
-      }
-    };
-
-    const handleGesture = () => {
-      if (window.scrollY <= 15) {
-        attemptPlayUnmuted();
+      } else {
+        setIsMuted(false);
+        removeGestureListeners();
       }
     };
 
     const addGestureListeners = () => {
-      window.addEventListener('click', handleGesture, { once: true });
-      window.addEventListener('touchstart', handleGesture, { once: true });
-      window.addEventListener('keydown', handleGesture, { once: true });
+      if (listenersAttached || userInteractedRef.current) return;
+      listenersAttached = true;
+      window.addEventListener('pointerdown', handleFirstInteraction, { capture: true });
+      window.addEventListener('click', handleFirstInteraction, { capture: true });
+      window.addEventListener('touchend', handleFirstInteraction, { capture: true });
+      window.addEventListener('keydown', handleFirstInteraction, { capture: true });
     };
 
-    const removeGestureListeners = () => {
-      window.removeEventListener('click', handleGesture);
-      window.removeEventListener('touchstart', handleGesture);
-      window.removeEventListener('keydown', handleGesture);
+    const attemptPlay = () => {
+      if (!isMounted || isBlockedByPolicy || video.ended) {
+        return;
+      }
+
+      if (window.scrollY > 15) {
+        if (!video.paused) {
+          video.pause();
+        }
+        setIsPlaying(false);
+        return;
+      }
+
+      if (!video.paused) {
+        setIsPlaying(true);
+        if (video.muted && !userInteractedRef.current) {
+          hasFallenBackToMuted = true;
+          setIsMuted(true);
+          addGestureListeners();
+        } else if (!video.muted) {
+          setIsMuted(false);
+          removeGestureListeners();
+        }
+        return;
+      }
+
+      if (!userInteractedRef.current) {
+        const shouldMute = hasFallenBackToMuted;
+        video.muted = shouldMute;
+        video.defaultMuted = shouldMute;
+      }
+
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            if (!isMounted) return;
+            setIsPlaying(true);
+            if (!video.muted) {
+              setIsMuted(false);
+              removeGestureListeners();
+            }
+          })
+          .catch((err) => {
+            if (!isMounted) return;
+
+            if (err?.name === 'NotAllowedError') {
+              if (!hasFallenBackToMuted && !userInteractedRef.current) {
+                // Browser blocked unmuted autoplay: fall back to muted autoplay and unmute on first interaction
+                hasFallenBackToMuted = true;
+                video.muted = true;
+                video.defaultMuted = true;
+                setIsMuted(true);
+                addGestureListeners();
+                attemptPlay();
+              } else {
+                // Browser explicitly blocked even muted autoplay; reveal minimal fallback button
+                isBlockedByPolicy = true;
+                setIsPlaying(false);
+              }
+            } else if (err?.name === 'AbortError' && retryCount < 3) {
+              // Retry transient load/play interruption once the video is ready
+              retryCount += 1;
+              clearTimeout(retryTimer);
+              retryTimer = setTimeout(attemptPlay, 150);
+            } else if (video.readyState >= 3) {
+              setIsPlaying(false);
+            }
+          });
+      }
     };
 
-    // Try immediately on page load
-    attemptPlayUnmuted();
+    const handleReady = () => {
+      if (video.paused && !isBlockedByPolicy && window.scrollY <= 15) {
+        attemptPlay();
+      }
+    };
 
-    // Register gesture listeners to trigger unmuted playback on first interaction
-    addGestureListeners();
+    attemptPlay();
+    video.addEventListener('loadeddata', handleReady);
+    video.addEventListener('canplay', handleReady);
 
     return () => {
+      isMounted = false;
+      clearTimeout(retryTimer);
       removeGestureListeners();
+      video.removeEventListener('loadeddata', handleReady);
+      video.removeEventListener('canplay', handleReady);
     };
   }, []);
 
@@ -191,7 +323,16 @@ const Hero = () => {
   };
 
   const toggleMute = () => {
-    setIsMuted(prev => !prev);
+    userInteractedRef.current = true;
+    const nextMuted = !isMuted;
+    if (videoRef.current) {
+      if (!nextMuted) {
+        videoRef.current.volume = 1;
+      }
+      videoRef.current.muted = nextMuted;
+      videoRef.current.defaultMuted = nextMuted;
+    }
+    setIsMuted(nextMuted);
   };
 
   const handleEnded = () => {
@@ -201,21 +342,28 @@ const Hero = () => {
 
   const handlePlayResume = () => {
     if (videoRef.current) {
+      userInteractedRef.current = true;
       if (hasEnded) {
         videoRef.current.currentTime = 0;
         setHasEnded(false);
       }
-      
-      // Force unmuting on click so audio plays enabled as requested
+
+      // Sync muted state synchronously inside user gesture before play()
+      videoRef.current.volume = 1;
+      videoRef.current.muted = false;
+      videoRef.current.defaultMuted = false;
       setIsMuted(false);
 
-      videoRef.current.play()
-        .then(() => {
-          setIsPlaying(true);
-        })
-        .catch((err) => {
-          console.error("Manual playback trigger blocked:", err);
-        });
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch((err) => {
+            console.error("Manual playback trigger blocked:", err);
+          });
+      }
     }
   };
 
@@ -230,6 +378,8 @@ const Hero = () => {
           autoPlay
           muted={isMuted}
           playsInline
+          preload="auto"
+          onPlaying={() => setIsPlaying(true)}
           onEnded={handleEnded}
         />
 
@@ -267,7 +417,7 @@ const Hero = () => {
 
         {/* Premium Play Again / Resume Button Overlay */}
         <div className={`${styles.playOverlay} ${!isPlaying ? styles.playOverlayActive : ''}`}>
-          <button onClick={handlePlayResume} className={styles.playButton}>
+          <button ref={playBtnRef} onClick={handlePlayResume} className={styles.playButton}>
             {hasEnded ? <RotateCcw size={22} /> : <Play size={22} />}
             <span>{hasEnded ? 'PLAY AGAIN' : 'RESUME VIDEO'}</span>
           </button>
