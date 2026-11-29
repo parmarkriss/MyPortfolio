@@ -12,14 +12,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const sectionRef = useRef(null);
-  const resumeUrl = `${import.meta.env.BASE_URL}resume/Kriss_Parmar_Resume.pdf`;
+  const resumeUrl = `${import.meta.env.BASE_URL}resume/Krissparmar_Resume.pdf`;
 
   const handleResumeDownload = () => {
     window.open(resumeUrl, "_blank", "noopener,noreferrer");
 
     const link = document.createElement("a");
     link.href = resumeUrl;
-    link.download = "Kriss_Parmar_Resume.pdf";
+    link.download = "Krissparmar_Resume.pdf";
 
     document.body.appendChild(link);
     link.click();
